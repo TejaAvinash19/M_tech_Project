@@ -1,0 +1,18 @@
+{
+  "datasets": [
+    {
+      "id": "external_trace_a",
+      "filename": "rgb_signal.csv",
+      "format": "csv",
+      "location": "local_only",
+      "available_in_repository": false
+    },
+    {
+      "id": "external_video_a",
+      "filename": "vid.avi",
+      "format": "avi",
+      "location": "local_only",
+      "available_in_repository": false
+    }
+  ]
+}

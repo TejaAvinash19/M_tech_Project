@@ -1,0 +1,73 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}\\reference\\python"
+            }
+        },
+        {
+            "name": "rPPG: Generate Synthetic Data",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}\\reference\\python\\generate_synthetic.py",
+            "args": [
+                "--bpm",
+                "90",
+                "--fps",
+                "16",
+                "--samples",
+                "256",
+                "--seed",
+                "7",
+                "--output",
+                "${workspaceFolder}\\reference\\datasets\\synthetic_90bpm.npz"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "rPPG: Run Offline Pipeline",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}\\reference\\python\\run_offline.py",
+            "args": [
+                "--input",
+                "${workspaceFolder}\\reference\\datasets\\synthetic_90bpm.npz",
+                "--fps",
+                "16",
+                "--window-seconds",
+                "16",
+                "--mode",
+                "high_accuracy"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}\\reference\\python"
+            }
+        },
+        {
+            "name": "Python: pytest",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": [
+                "-q",
+                "reference/tests"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}\\reference\\python"
+            }
+        }
+    ]
+}
